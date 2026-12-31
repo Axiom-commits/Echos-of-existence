@@ -1,6 +1,12 @@
 
 "use strict";
 
+// =============================================
+// ECHOES OF EXISTENCE
+// NOVA CITY ENGINE
+// FULL CORRECTED VERSION
+// =============================================
+
 (() => {
 
   console.log("NOVA CITY ENGINE INITIALISING");
@@ -12,16 +18,22 @@
     return;
   }
 
-  // =====================================
-  // CANVAS
-  // =====================================
+  // =============================================
+  // CANVAS INITIALISATION
+  // =============================================
 
-  const canvas = document.createElement("canvas");
-  canvas.id = "nova-city-canvas";
+  let canvas = document.getElementById("nova-city-canvas");
+
+  if (!canvas) {
+    canvas = document.createElement("canvas");
+    canvas.id = "nova-city-canvas";
+    worldScreen.prepend(canvas);
+  }
 
   Object.assign(canvas.style, {
     position: "absolute",
-    inset: "0",
+    top: "0",
+    left: "0",
     width: "100%",
     height: "100%",
     zIndex: "0",
@@ -29,21 +41,19 @@
     display: "block"
   });
 
-  worldScreen.prepend(canvas);
-
   const ctx = canvas.getContext("2d");
 
   if (!ctx) {
-    console.error("Canvas context unavailable.");
+    console.error("NOVA CITY ERROR: Canvas unavailable.");
     return;
   }
 
-  // =====================================
+  // =============================================
   // ENGINE STATE
-  // =====================================
+  // =============================================
 
-  let width = 0;
-  let height = 0;
+  let width = 1;
+  let height = 1;
 
   let running = false;
   let animation = null;
@@ -56,9 +66,9 @@
     y: 0
   };
 
-  // =====================================
-  // BUILDINGS
-  // =====================================
+  // =============================================
+  // BUILDING SYSTEM
+  // =============================================
 
   const buildings = [];
 
@@ -68,7 +78,8 @@
     "#183b55",
     "#193653",
     "#214664",
-    "#172d47"
+    "#172d47",
+    "#1b4260"
   ];
 
   function createBuildings() {
@@ -99,9 +110,9 @@
 
   }
 
-  // =====================================
-  // VEHICLES
-  // =====================================
+  // =============================================
+  // VEHICLE SYSTEM
+  // =============================================
 
   const vehicles = [
 
@@ -115,9 +126,9 @@
 
   ];
 
-  // =====================================
-  // PEDESTRIANS
-  // =====================================
+  // =============================================
+  // PEDESTRIAN SYSTEM
+  // =============================================
 
   const npcs = [
 
@@ -133,16 +144,20 @@
 
   ];
 
-  // =====================================
-  // RESIZE
-  // =====================================
+  // =============================================
+  // RESIZE ENGINE
+  // =============================================
 
   function resize() {
 
     const rect = worldScreen.getBoundingClientRect();
 
-    width = Math.max(1, rect.width);
-    height = Math.max(1, rect.height);
+    if (rect.width <= 0 || rect.height <= 0) {
+      return;
+    }
+
+    width = rect.width;
+    height = rect.height;
 
     const ratio = Math.min(
       window.devicePixelRatio || 1,
@@ -165,25 +180,29 @@
 
   }
 
-  // =====================================
-  // DRAWING HELPERS
-  // =====================================
+  // =============================================
+  // DRAWING HELPER
+  // =============================================
 
   function rectangle(x, y, w, h, color) {
 
     ctx.fillStyle = color;
+
     ctx.fillRect(x, y, w, h);
 
   }
 
-  // =====================================
+  // =============================================
   // SKY
-  // =====================================
+  // =============================================
 
   function drawSky() {
 
     const sky = ctx.createLinearGradient(
-      0, 0, 0, height
+      0,
+      0,
+      0,
+      height
     );
 
     sky.addColorStop(0, "#07162f");
@@ -216,7 +235,7 @@
 
       ctx.fillRect(
         (i * 97) % width,
-        (i * 43) % (height * 0.35),
+        (i * 43) % Math.max(1, height * 0.35),
         2,
         2
       );
@@ -225,9 +244,9 @@
 
   }
 
-  // =====================================
+  // =============================================
   // BUILDINGS
-  // =====================================
+  // =============================================
 
   function drawBuildings() {
 
@@ -267,7 +286,7 @@
         "#24638a"
       );
 
-      // Windows
+      // Building windows
 
       for (let row = 0; row < b.lights; row++) {
 
@@ -305,9 +324,9 @@
 
   }
 
-  // =====================================
+  // =============================================
   // ROAD
-  // =====================================
+  // =============================================
 
   function drawRoad() {
 
@@ -323,6 +342,7 @@
     ctx.lineTo(-width * 0.05, height);
 
     ctx.closePath();
+
     ctx.fill();
 
     // Road edges
@@ -340,7 +360,7 @@
 
     ctx.stroke();
 
-    // Road markings
+    // Road centre markings
 
     ctx.strokeStyle = "#f8d77c";
     ctx.lineWidth = 3;
@@ -358,9 +378,9 @@
 
   }
 
-  // =====================================
+  // =============================================
   // STREETLIGHTS
-  // =====================================
+  // =============================================
 
   function drawStreetlights() {
 
@@ -409,9 +429,9 @@
 
   }
 
-  // =====================================
+  // =============================================
   // VEHICLE DRAWING
-  // =====================================
+  // =============================================
 
   function drawVehicle(vehicle, time) {
 
@@ -427,38 +447,39 @@
     ctx.translate(x, y);
     ctx.scale(scale, scale);
 
+    // Vehicle body
+
     rectangle(
       -22, -9, 44, 17,
       vehicle.color
     );
+
+    // Roof
 
     rectangle(
       -13, -17, 26, 10,
       "#182d43"
     );
 
+    // Windows
+
     rectangle(
       -10, -15, 20, 7,
       "#64cfff"
     );
 
-    rectangle(
-      -17, 6, 8, 5,
-      "#05080e"
-    );
+    // Wheels
 
-    rectangle(
-      10, 6, 8, 5,
-      "#05080e"
-    );
+    rectangle(-17, 6, 8, 5, "#05080e");
+    rectangle(10, 6, 8, 5, "#05080e");
 
     ctx.restore();
 
   }
 
-  // =====================================
+  // =============================================
   // PEDESTRIAN DRAWING
-  // =====================================
+  // =============================================
 
   function drawNPC(npc, time) {
 
@@ -467,6 +488,8 @@
 
     const y = height * npc.y +
       Math.sin(time / 300 + npc.x) * 2;
+
+    // Head
 
     ctx.fillStyle = npc.color;
 
@@ -482,30 +505,44 @@
 
     ctx.fill();
 
+    // Body
+
     rectangle(
-      x - 5, y - 7, 10, 19,
+      x - 5,
+      y - 7,
+      10,
+      19,
       npc.color
     );
 
+    // Legs
+
     rectangle(
-      x - 8, y + 10, 5, 12,
+      x - 8,
+      y + 10,
+      5,
+      12,
       "#111c2b"
     );
 
     rectangle(
-      x + 3, y + 10, 5, 12,
+      x + 3,
+      y + 10,
+      5,
+      12,
       "#111c2b"
     );
 
   }
 
-  // =====================================
-  // PLAYER
-  // =====================================
+  // =============================================
+  // PLAYER DRAWING
+  // =============================================
 
   function drawPlayer() {
 
     const x = width / 2;
+
     const y = height * 0.85;
 
     // Shadow
@@ -570,10 +607,12 @@
       "#101b35"
     );
 
-    // Name
+    // Player name
 
     ctx.fillStyle = "#65eaff";
+
     ctx.font = "bold 11px Arial";
+
     ctx.textAlign = "center";
 
     ctx.fillText(
@@ -584,9 +623,9 @@
 
   }
 
-  // =====================================
+  // =============================================
   // WEATHER
-  // =====================================
+  // =============================================
 
   function drawWeather() {
 
@@ -596,16 +635,19 @@
     ) {
 
       ctx.strokeStyle = "#9ccfff88";
+
       ctx.lineWidth = 1;
 
       for (let i = 0; i < 70; i++) {
 
         const x = (i * 37) % width;
+
         const y = (i * 53) % height;
 
         ctx.beginPath();
 
         ctx.moveTo(x, y);
+
         ctx.lineTo(x - 4, y + 12);
 
         ctx.stroke();
@@ -618,12 +660,7 @@
 
       ctx.fillStyle = "#b9d5e344";
 
-      ctx.fillRect(
-        0,
-        0,
-        width,
-        height
-      );
+      ctx.fillRect(0, 0, width, height);
 
     }
 
@@ -631,28 +668,15 @@
 
       ctx.fillStyle = "#172b4377";
 
-      ctx.fillRect(
-        0,
-        0,
-        width,
-        height
-      );
+      ctx.fillRect(0, 0, width, height);
 
     }
 
   }
 
-  // =====================================
-  // CITY INFORMATION
-  // =====================================
-
-  
-
-  // =====================================
-  // MAIN RENDER
-  // =====================================
-
-  let trafficTime = 0;
+  // =============================================
+  // MAIN CITY RENDER
+  // =============================================
 
   function drawCity(time) {
 
@@ -664,7 +688,7 @@
 
     drawStreetlights();
 
-    trafficTime += 1;
+    // Traffic movement
 
     vehicles.forEach(vehicle => {
 
@@ -682,27 +706,36 @@
 
     });
 
+    // Pedestrians
+
     npcs.forEach(npc => {
+
       drawNPC(npc, time);
+
     });
+
+    // Player
 
     drawPlayer();
 
+    // Weather effects
+
     drawWeather();
 
-    drawCityLabel();
+    // No extra city label here:
+    // The HTML heading already displays NOVA CITY.
 
   }
 
-  // =====================================
+  // =============================================
   // ANIMATION LOOP
-  // =====================================
+  // =============================================
 
   function animate(time) {
 
     if (!running) return;
 
-    if (time - lastTime > 30) {
+    if (time - lastTime >= 30) {
 
       drawCity(time);
 
@@ -714,9 +747,9 @@
 
   }
 
-  // =====================================
+  // =============================================
   // START CITY
-  // =====================================
+  // =============================================
 
   function start() {
 
@@ -734,9 +767,9 @@
 
   }
 
-  // =====================================
+  // =============================================
   // STOP CITY
-  // =====================================
+  // =============================================
 
   function stop() {
 
@@ -754,51 +787,151 @@
 
   }
 
-  // =====================================
+  // =============================================
   // PLAYER POSITION
-  // =====================================
+  // =============================================
 
   function setPlayer(x, y) {
 
-    player.x = x;
-    player.y = y;
+    player.x = Number(x) || 0;
+
+    player.y = Number(y) || 0;
 
   }
 
-  // =====================================
+  // =============================================
+  // PLAYER MOVEMENT
+  // =============================================
+
+  function move(direction) {
+
+    const speed = 10;
+
+    switch (direction) {
+
+      case "left":
+        player.x -= speed;
+        break;
+
+      case "right":
+        player.x += speed;
+        break;
+
+      case "up":
+        player.y += speed;
+        break;
+
+      case "down":
+        player.y -= speed;
+        break;
+
+      default:
+        return;
+
+    }
+
+    player.x = Math.max(-300, Math.min(300, player.x));
+
+    player.y = Math.max(-300, Math.min(300, player.y));
+
+  }
+
+  // =============================================
   // WEATHER CONTROL
-  // =====================================
+  // =============================================
 
   function setWeather(value) {
 
-    weather = value;
+    const allowed = [
+      "Clear",
+      "Cloudy",
+      "Rainy",
+      "Stormy",
+      "Foggy"
+    ];
+
+    if (allowed.includes(value)) {
+
+      weather = value;
+
+    }
 
   }
 
-  // =====================================
-  // RESIZE LISTENER
-  // =====================================
+  // =============================================
+  // RESPONSIVE RESIZE
+  // =============================================
 
   window.addEventListener("resize", () => {
 
     if (running) {
+
       resize();
+
     }
 
   });
 
-  // =====================================
-  // EXPOSE ENGINE TO GAME.JS
-  // =====================================
+  // =============================================
+  // AUTOMATIC SCREEN DETECTION
+  // =============================================
+
+  const screenObserver = new MutationObserver(() => {
+
+    if (worldScreen.classList.contains("hidden")) {
+
+      stop();
+
+    } else {
+
+      start();
+
+    }
+
+  });
+
+  screenObserver.observe(worldScreen, {
+
+    attributes: true,
+
+    attributeFilter: ["class"]
+
+  });
+
+  // =============================================
+  // EXPOSE CITY ENGINE
+  // =============================================
 
   window.NovaCity = {
 
     start,
     stop,
+    move,
     setPlayer,
-    setWeather
+    setWeather,
+
+    getStatus: () => ({
+      running,
+      width,
+      height,
+      weather,
+      player: { ...player },
+      buildings: buildings.length,
+      vehicles: vehicles.length,
+      pedestrians: npcs.length
+    })
 
   };
+
+  // =============================================
+  // INITIALISE
+  // =============================================
+
+  if (!worldScreen.classList.contains("hidden")) {
+
+    start();
+
+  }
 
   console.log("NOVA CITY ENGINE READY");
 
