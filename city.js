@@ -3,6 +3,7 @@
   "use strict";
 
   const worldScreen = document.getElementById("world-screen");
+console.log("NOVA CITY ENGINE STARTED");
   if (!worldScreen) return;
 
   const canvas = document.createElement("canvas");
