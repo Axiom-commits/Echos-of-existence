@@ -749,3 +749,60 @@ input:focus-visible {
   }
 
 }
+
+/* =================================
+   NOVA CITY DISPLAY FIX
+================================= */
+
+#world-screen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#nova-city-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.world-overlay {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 65px);
+  background: transparent;
+}
+
+.world-heading,
+.player-panel,
+.message,
+.controls,
+.interact-button,
+.back-button {
+  position: relative;
+  z-index: 2;
+}
+
+/* Keep menu button above everything */
+
+.back-button {
+  position: absolute;
+  z-index: 10;
+}
+
+/* Keep movement controls visible */
+
+.controls {
+  position: absolute;
+  z-index: 10;
+  bottom: 25px;
+  left: 20px;
+}
+
+.interact-button {
+  position: absolute;
+  z-index: 10;
+  bottom: 30px;
+  right: 20px;
+}
