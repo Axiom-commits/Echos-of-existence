@@ -1,1 +1,248 @@
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #070a13;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+#game {
+  width: 100%;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 70% 40%, #263c70 0%, transparent 45%),
+    linear-gradient(135deg, #080b16, #10182b 55%, #080a13);
+}
+
+.topbar {
+  height: 65px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #283a59;
+  background: rgba(5, 9, 19, 0.85);
+}
+
+.logo {
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  color: #43caff;
+}
+
+.online-status {
+  color: #9db2cc;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #3bffae;
+  border-radius: 50%;
+  margin-right: 7px;
+  box-shadow: 0 0 10px #3bffae;
+}
+
+.screen {
+  min-height: calc(100vh - 65px);
+  position: relative;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.hero {
+  position: absolute;
+  top: 50%;
+  left: 9%;
+  transform: translateY(-50%);
+  max-width: 650px;
+}
+
+.eyebrow {
+  color: #48caff;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 90px);
+  line-height: 0.95;
+  letter-spacing: -3px;
+  text-shadow: 0 0 30px #1c6da8;
+}
+
+.hero h1 span {
+  color: #52caff;
+}
+
+.intro {
+  color: #aabbd0;
+  margin: 25px 0;
+  line-height: 1.7;
+}
+
+button {
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border: none;
+  padding: 15px 22px;
+  margin: 5px;
+}
+
+.primary-button {
+  display: block;
+  background: linear-gradient(90deg, #0879ba, #24c8ff);
+  color: #fff;
+  box-shadow: 0 0 22px #168cc866;
+}
+
+.secondary-button {
+  display: block;
+  background: transparent;
+  color: #a8dfff;
+  border: 1px solid #2877a5;
+}
+
+.world-overlay {
+  min-height: calc(100vh - 65px);
+  padding: 25px;
+  background:
+    linear-gradient(90deg, #050916dd, transparent),
+    radial-gradient(ellipse at 75% 50%, #23517a55, transparent);
+}
+
+.world-heading p {
+  color: #40caff;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.world-heading h2 {
+  margin-top: 15px;
+  font-size: clamp(22px, 5vw, 38px);
+}
+
+.player-panel {
+  margin-top: 40px;
+  width: 220px;
+  padding: 20px;
+  background: #0b1728dd;
+  border: 1px solid #2675a5;
+}
+
+.player-panel p {
+  color: #93b8d1;
+  font-size: 12px;
+  margin: 12px 0;
+}
+
+.player-panel h3 {
+  color: #54d4ff;
+}
+
+.message {
+  margin-top: 25px;
+  color: #b5eaff;
+  font-size: 13px;
+}
+
+.controls {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+}
+
+.controls button {
+  width: 55px;
+  height: 48px;
+  color: white;
+  background: #102d48;
+  border: 1px solid #2e9cd2;
+  font-size: 20px;
+}
+
+.interact-button {
+  position: absolute;
+  bottom: 30px;
+  right: 25px;
+  color: white;
+  background: #087db7;
+}
+
+.back-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  color: #9edfff;
+  border: 1px solid #327ba5;
+}
+
+.profile-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90%, 400px);
+  padding: 30px;
+  background: #0c1829;
+  border: 1px solid #3188b9;
+}
+
+.profile-box h2 {
+  margin-bottom: 25px;
+  color: #52caff;
+}
+
+.profile-box label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.profile-box input {
+  width: 100%;
+  padding: 15px;
+  background: #07101d;
+  border: 1px solid #3179a2;
+  color: white;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    left: 6%;
+    right: 6%;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .logo {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .world-overlay {
+    padding: 18px;
+  }
+}
+
