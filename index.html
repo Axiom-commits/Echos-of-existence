@@ -1,1 +1,98 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b14">
+  <title>ECHOES OF EXISTENCE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="game">
+    <header class="topbar">
+      <div class="logo">ECHOES <span>OF EXISTENCE</span></div>
+      <div class="online-status">
+        <span class="status-dot"></span>
+        UNIVERSE ONLINE
+      </div>
+    </header>
+
+    <main id="main-menu" class="screen">
+      <div class="hero">
+        <p class="eyebrow">ONE UNIVERSE. INFINITE LIVES.</p>
+        <h1>ECHOES<br><span>OF EXISTENCE</span></h1>
+        <p class="intro">
+          The universe remembers everything.
+          Your story begins now.
+        </p>
+
+        <button id="start-button" class="primary-button">
+          ENTER THE UNIVERSE
+        </button>
+
+        <button id="character-button" class="secondary-button">
+          CHARACTER PROFILE
+        </button>
+      </div>
+    </main>
+
+    <main id="world-screen" class="screen hidden">
+      <div class="world-overlay">
+        <div class="world-heading">
+          <p>EXISTENCE / NOVA CITY</p>
+          <h2>Welcome to your universe.</h2>
+        </div>
+
+        <div class="player-panel">
+          <p>PLAYER</p>
+          <h3 id="player-name">UNKNOWN</h3>
+          <p>HEALTH <span id="health">100</span>%</p>
+          <p>ENERGY <span id="energy">100</span>%</p>
+          <p>CREDITS <span id="credits">500</span></p>
+        </div>
+
+        <div id="world-message" class="message">
+          You have entered Nova City.
+        </div>
+
+        <div class="controls">
+          <button id="up">↑</button>
+          <div>
+            <button id="left">←</button>
+            <button id="down">↓</button>
+            <button id="right">→</button>
+          </div>
+        </div>
+
+        <button id="interact" class="interact-button">
+          INTERACT
+        </button>
+        <button id="back-button" class="back-button">
+          MENU
+        </button>
+      </div>
+    </main>
+
+    <main id="profile-screen" class="screen hidden">
+      <div class="profile-box">
+        <h2>CHARACTER PROFILE</h2>
+        <label for="name-input">YOUR NAME</label>
+        <input id="name-input" type="text"
+          maxlength="20" placeholder="Enter character name">
+        <button id="save-name" class="primary-button">
+          SAVE CHARACTER
+        </button>
+        <button id="profile-back" class="secondary-button">
+          BACK
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="world.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
+
