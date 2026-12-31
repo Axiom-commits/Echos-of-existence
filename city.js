@@ -646,29 +646,7 @@
   // CITY INFORMATION
   // =====================================
 
-  function drawCityLabel() {
-
-    ctx.fillStyle = "rgba(0,0,0,0.65)";
-
-    ctx.fillRect(
-      10,
-      10,
-      185,
-      30
-    );
-
-    ctx.fillStyle = "#60e4ff";
-
-    ctx.font = "bold 12px Arial";
-    ctx.textAlign = "left";
-
-    ctx.fillText(
-      "NOVA CITY | DISTRICT 01",
-      18,
-      29
-    );
-
-  }
+  
 
   // =====================================
   // MAIN RENDER
