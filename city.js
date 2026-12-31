@@ -295,8 +295,19 @@
 
   window.addEventListener("resize", resize);
 
-  resize();
-  animation = requestAnimationFrame(animate);
+const observer = new MutationObserver(() => {
+  if (worldScreen.classList.contains("active")) {
+    requestAnimationFrame(resize);
+  }
+});
+
+observer.observe(worldScreen, {
+  attributes: true,
+  attributeFilter: ["class"]
+});
+
+resize();
+animation = requestAnimationFrame(animate);
 
   window.ExistenceCity = {
     move,
